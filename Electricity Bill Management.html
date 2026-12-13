@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f0f8;
+            text-align: center;
+        }
+
+        .container {
+            width: 350px;
+            margin: 60px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Electricity Bill Management</h2>
+
+    <input type="number" id="id" placeholder="Consumer ID">
+
+    <input type="text" id="name" placeholder="Consumer Name">
+
+    <input type="number" id="units" placeholder="Units Consumed">
+
+    <button onclick="calculateBill()">Calculate Bill</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function calculateBill() {
+
+    let id = document.getElementById("id").value;
+    let name = document.getElementById("name").value;
+    let units = Number(document.getElementById("units").value);
+
+    let bill = 0;
+
+    if (id === "" || name.trim() === "" ||
+        document.getElementById("units").value === "" ||
+        units < 0) {
+
+        document.getElementById("result").innerHTML =
+            "Please enter valid details!";
+        return;
+    }
+
+    if (units <= 100) {
+        bill = units * 1.50;
+    }
+    else if (units <= 200) {
+        bill = 100 * 1.50 + (units - 100) * 2.50;
+    }
+    else if (units <= 300) {
+        bill = 100 * 1.50 + 100 * 2.50 +
+               (units - 200) * 3.50;
+    }
+    else {
+        bill = 100 * 1.50 + 100 * 2.50 +
+               100 * 3.50 + (units - 300) * 5;
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h3>Electricity Bill</h3>" +
+        "Consumer ID: " + id + "<br><br>" +
+        "Consumer Name: " + name + "<br><br>" +
+        "Units Consumed: " + units + "<br><br>" +
+        "Total Bill: ₹" + bill.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
